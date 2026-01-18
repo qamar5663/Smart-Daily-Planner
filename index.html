@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Daily Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-calendar-alt"></i> Smart Daily Planner</h1>
+                <p class="subtitle">Organize your day efficiently</p>
+            </div>
+            <div class="current-date">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <main>
+            <section class="add-task-section">
+                <h2><i class="fas fa-plus-circle"></i> Add New Task</h2>
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="task-title"><i class="fas fa-tasks"></i> Task Title</label>
+                        <input type="text" id="task-title" placeholder="E.g., Morning Meeting, Gym, etc.">
+                    </div>
+                    <div class="input-field">
+                        <label for="task-time"><i class="fas fa-clock"></i> Time</label>
+                        <input type="time" id="task-time">
+                    </div>
+                    <button id="add-task-btn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </div>
+            </section>
+
+            <section class="tasks-section">
+                <div class="tasks-header">
+                    <h2><i class="fas fa-list-check"></i> Today's Tasks</h2>
+                    <div class="stats">
+                        <span class="total-tasks">Total: <span id="total-count">0</span></span>
+                        <span class="completed-tasks">Completed: <span id="completed-count">0</span></span>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <div class="tasks-list" id="tasks-container">
+                    <!-- Tasks will be added here dynamically -->
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list fa-3x"></i>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first task to get started!</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="instructions">
+                <h3><i class="fas fa-info-circle"></i> How to Use</h3>
+                <div class="instructions-grid">
+                    <div class="instruction">
+                        <i class="fas fa-plus-circle"></i>
+                        <h4>Add Task</h4>
+                        <p>Enter task title and time, then click "Add Task"</p>
+                    </div>
+                    <div class="instruction">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Mark Complete</h4>
+                        <p>Click the checkbox to mark task as completed</p>
+                    </div>
+                    <div class="instruction">
+                        <i class="fas fa-trash-alt"></i>
+                        <h4>Delete Task</h4>
+                        <p>Click trash icon to remove a task</p>
+                    </div>
+                    <div class="instruction">
+                        <i class="fas fa-filter"></i>
+                        <h4>Filter Tasks</h4>
+                        <p>Use filter buttons to view specific tasks</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Smart Daily Planner &copy; <span id="current-year"></span> | Data saved locally in your browser</p>
+            <div class="footer-links">
+                <button id="clear-all-btn" class="btn-danger">
+                    <i class="fas fa-trash"></i> Clear All Tasks
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
